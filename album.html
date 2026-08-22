@@ -1,0 +1,42 @@
+<!-- album.html -->
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Album Kỷ Niệm 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="album-style.css" />
+</head>
+<body>
+  <div class="bg-sparkles"></div>
+  <div class="backdrop" id="backdrop"></div>
+
+  <a href="index.html" class="btn-back btn-back-link">
+    <span>👈 QUAY LẠI</span>
+  </a>
+
+  <div class="album-container">
+    <div class="envelope-wrapper" id="envelopeWrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="heart-seal">💖</div>
+      </div>
+    </div>
+
+    <div class="photo-stage" id="photoStage"></div>
+
+    <div class="page-counter" id="pageCounter">0 / 0</div>
+
+    <button class="nav-btn prev-btn" id="prevBtn" aria-label="Ảnh trước" disabled>❮</button>
+    <button class="nav-btn next-btn" id="nextBtn" aria-label="Ảnh tiếp" disabled>❯</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="album-script.js"></script>
+</body>
+</html>
