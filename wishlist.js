@@ -22,7 +22,8 @@
      CẤU HÌNH — sửa ở đây
   ======================================================= */
   const CFG = {
-    startDate: '2026-11-24',            // ngày bắt đầu hành trình (YYYY-MM-DD)
+    startDate: '2026-11-30',            // ngày bắt đầu hành trình (YYYY-MM-DD)
+    cloudMethod: 'POST',                // npoint.io: 'POST' · Firebase: 'PUT'
     cloudUrl: 'https://jsonblob.com/api/jsonBlob/01a21ce8-1c38-71d9-af3b-c7a4413239e7',                       // ví dụ: 'https://TEN-DU-AN-default-rtdb.firebaseio.com/wishlist.json'
         couplePhoto: 'Img/us.jpg',          // ảnh tròn ở phần lời hứa ('' = không hiện)
     bulbImg: 'Img/iight.jpg',           // bóng đèn nhỏ ở góc lá thư ('' = không hiện)
@@ -52,7 +53,7 @@
   /* Tiến độ của từng điều ước (do anh cập nhật). Phần tử i ↔ điều ước thứ i+1.
      status: 'doing' | 'done'     log: [{ date: 'YYYY-MM-DD', text: '...' }] (mới nhất ở CUỐI) */
   const PROGRESS = [
-    { status: 'doing', doneDate: '', log: [{ date: '2026-11-24', text: 'Embe viết ra điều ước này rồi. Anh bắt đầu thôi nè ♡' }] },
+    { status: 'doing', doneDate: '', log: [] },
     { status: 'doing', doneDate: '', log: [] },
     { status: 'doing', doneDate: '', log: [] },
     { status: 'doing', doneDate: '', log: [] },
@@ -60,14 +61,14 @@
   ];
 
   const VOW = {
-    title: 'Lời hứa của anh',
-    paras: [
-      'Anh không hứa sẽ làm xong trong một năm hay mười năm.',
-      'Anh hứa là <b>sẽ làm cả đời</b>. Có hôm anh làm chưa tốt, nhưng anh sẽ không bỏ cuộc giữa chừng, từng chút một, cho tới khi cả 5 điều của embe đều thành thật.',
-      'Còn khi xong rồi thì embe viết thêm 5 điều mới nữa nha =))'
-    ],
-    sign: 'anh ♡'
-  };
+  title: 'My promise to you',
+  paras: [
+    'I promise to love you for my whole life, not just today, not just this year..',
+    'There will be hard days, and I won\'t pretend there won\'t. But whatever comes, we will get through it together, hand in hand, and I will never let go.',
+    'You are special in my mind, a cutest little baby, and I will keep loving you forever and always ♡'
+  ],
+  sign: 'Your darling'
+};
 
   const ORDINALS = ['nhất', 'hai', 'ba', 'tư', 'năm'];
   const PLACEHOLDERS = [
@@ -172,7 +173,7 @@
     if (!CFG.cloudUrl) return 'local';
     try {
       const r = await fetch(CFG.cloudUrl, {
-        method: 'PUT',
+        method: CFG.cloudMethod || 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(d)
       });
@@ -231,10 +232,10 @@
       <div class="wl-form-actions">
         <p class="wl-form-msg" id="wlFormMsg" role="status"></p>
         <button type="button" class="wl-save" id="wlSave">
-          <span id="wlSaveLabel">Lưu 5 điều ước ♡</span>
+          <span id="wlSaveLabel"><b>Save</b></span>
         </button>
-        ${data ? '<button type="button" class="wl-linkbtn" id="wlCancel">Thôi, giữ như cũ</button>' : ''}
-        <p class="wl-form-note">Lưu xong anh sẽ giữ lại và bắt đầu thực hiện liền đó ♡</p>
+        ${data ? '<button type="button" class="wl-linkbtn" id="wlCancel"><b>Discard changes</b></button>' : ''}
+        <p class="wl-form-note">Em bé ước kĩ kĩ vào nhaaa, đáng để suy ngẫm lắm á</p>
       </div>`;
 
     els.progress.hidden = true;
@@ -253,7 +254,7 @@
     });
 
     if (msg) {
-      msg.textContent = empty === 0 ? 'Đủ 5 điều rồi nè, bấm lưu thôi ♡' : `Còn ${empty} điều nữa thôi nha`;
+      msg.textContent = empty === 0 ? 'Xong rùi đó he, chắc hết với 5 điều của mình chưaa..' : `Thiếu ${empty} điều kìaaa tồ, nghĩ nốt i`;
       msg.classList.toggle('is-ok', empty === 0);
     }
   }
@@ -324,15 +325,15 @@
     }).join('');
 
     const when = days === 0
-      ? `Anh bắt đầu từ hôm nay (${fmtDate(CFG.startDate)})`
-      : `Anh đã bắt đầu được <b>${days} ngày</b> (từ ${fmtDate(CFG.startDate)})`;
+      ? ``
+      : ``;
 
     els.progress.hidden = false;
     els.progress.innerHTML = `
       <div class="wl-pstars">${stars}</div>
       <div class="wl-ptext">
-        <b>Đã thành thật: ${done} / ${N}</b>
-        <span>${when}, còn cả đời phía trước ♡</span>
+        <b><i>Mình đã hoàn thành được: ${done} / ${N} điều</i></b>
+        <span></span>
       </div>`;
   }
 
@@ -366,9 +367,9 @@
     els.list.innerHTML =
       data.wishes.slice(0, N).map(cardHtml).join('') +
       `<div class="wl-view-actions">
-         <button type="button" class="wl-imgbtn" id="wlImg">📷 Lưu 5 điều ước thành ảnh</button>
-         <button type="button" class="wl-linkbtn" id="wlEdit">✎ Sửa lại 5 điều ước</button>
-         ${CFG.cloudUrl ? '' : '<button type="button" class="wl-linkbtn" id="wlCopy">Chép để gửi cho anh</button>'}
+         <button type="button" class="wl-imgbtn" id="wlImg">Lưu wishlist</button>
+         <button type="button" class="wl-linkbtn" id="wlEdit">Chỉnh sửa</button>
+         ${CFG.cloudUrl ? '' : '<button type="button" class="wl-linkbtn" id="wlCopy">Copy</button>'}
        </div>`;
 
     renderProgress();
@@ -447,7 +448,7 @@
       const msg = $('wlFormMsg');
 
       if (msg) {
-        msg.textContent = `Điều ước thứ ${ORDINALS[Math.max(0, firstEmpty)]} còn trống nè, embe viết thêm nha ♡`;
+        msg.textContent = `Ui dời ơii thiếu cái thứ ${ORDINALS[Math.max(0, firstEmpty)]} rùi, nốt dii yeuu ơii`;
         msg.classList.remove('is-ok');
       }
 
