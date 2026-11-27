@@ -3,23 +3,168 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Love Book 💖</title>
+
+  <title>LMA | Diary</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600;700&family=Quicksand:wght@600;700&family=Caveat:wght@500;600;700&family=Noto+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="diary.css" />
 </head>
+
 <body>
-  <div class="wrapper">
-    <main class="card">
-      <h1 class="title">Love Book</h1>
-      <p style="color: white; font-size: 1.2rem; margin-bottom: 24px;">Nhật ký yêu thương của chúng mình! ✨</p>
-      <a href="index.html" class="tile btn-back" style="display: inline-flex; width: auto; padding: 12px 28px;">
-        <span class="tile-label">QUAY LẠI</span>
-      </a>
-    </main>
+  <div class="background-blob blob1"></div>
+  <div class="background-blob blob2"></div>
+  <div class="background-blob blob3"></div>
+  <div class="background-blob blob4"></div>
+  <div class="background-blob blob5"></div>
+  <div class="background-blob blob6"></div>
+
+  <div class="diary-background" id="diaryBackground" aria-hidden="true">
+    <div class="desk-linen"></div>
+    <div class="desk-glow"></div>
+
+    <!-- Dreamy Pastel: các chi tiết mơ mộng nằm quanh quyển diary -->
+    <div class="dreamy-pastel-decor" aria-hidden="true">
+      <span class="dreamy-cloud dreamy-cloud-a"><i></i><b></b></span>
+      <span class="dreamy-cloud dreamy-cloud-b"><i></i><b></b></span>
+      <span class="dreamy-star dreamy-star-a">✦</span>
+      <span class="dreamy-star dreamy-star-b">✧</span>
+      <span class="dreamy-star dreamy-star-c">✦</span>
+      <span class="dreamy-heart dreamy-heart-a">♡</span>
+      <span class="dreamy-heart dreamy-heart-b">♡</span>
+      <span class="dreamy-moon">◔</span>
+      <span class="dreamy-flower dreamy-flower-a">✿</span>
+      <span class="dreamy-flower dreamy-flower-b">✽</span>
+      <span class="dreamy-ribbon dreamy-ribbon-a"></span>
+      <span class="dreamy-sparkles">·　✦　·　✧　·</span>
+    </div>
+
+    <!-- Góc trên trái -->
+    <div class="bg-item bg-envelope depth-1" style="--x:5%;--y:9%;--rot:-9deg;--depth:.55;--z:1;">
+      <div class="envelope-flap"></div>
+      <div class="envelope-paper">♡</div>
+      <div class="envelope-stamp">LOVE</div>
+    </div>
+
+    <div class="bg-item bg-washi bg-washi-a depth-2" style="--x:15%;--y:6%;--rot:-18deg;--depth:.8;--z:2;">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="bg-item bg-polaroid depth-1" style="--x:9%;--y:32%;--rot:-7deg;--depth:.65;--z:2;">
+      <div class="polaroid-photo">✿<br>☁</div>
+      <div class="polaroid-line"></div>
+    </div>
+
+    <div class="bg-item bg-note depth-2" style="--x:4%;--y:57%;--rot:6deg;--depth:.9;--z:3;">
+      <span>today</span><br><b>tiny<br>memories</b>
+      <i>♡</i>
+    </div>
+
+    <div class="bg-item bg-paperclip depth-3" style="--x:18%;--y:72%;--rot:16deg;--depth:.75;--z:4;"><span></span></div>
+
+    <div class="bg-item bg-fountain depth-2" style="--x:26%;--y:91%;--rot:13deg;--depth:.95;--z:2;">
+      <span class="pen-cap"></span>
+      <span class="pen-body"></span>
+      <span class="pen-nib"></span>
+    </div>
+
+    <div class="bg-item bg-pencil depth-3" style="--x:16%;--y:84%;--rot:-11deg;--depth:.65;--z:2;">
+      <span class="pencil-body"></span><span class="pencil-tip"></span>
+    </div>
+
+    <!-- Góc trên phải -->
+    <div class="bg-item bg-stamp depth-2" style="--x:91%;--y:9%;--rot:8deg;--depth:.7;--z:2;">
+      <div class="stamp-inner">POST<br>LOVE</div>
+    </div>
+
+    <div class="bg-item bg-dried-flower bg-reveal depth-2" style="--x:84%;--y:18%;--rot:-8deg;--depth:1;--z:2;">
+      <span class="stem stem-1"></span><span class="stem stem-2"></span><span class="flower flower-1">✿</span><span class="flower flower-2">✿</span>
+    </div>
+
+    <div class="bg-item bg-sticker-cluster bg-reveal depth-1" style="--x:95%;--y:35%;--rot:4deg;--depth:.55;--z:3;">
+      <span>♡</span><span>✦</span><span>☁</span>
+    </div>
+
+    <div class="bg-item bg-glasses depth-3" style="--x:92%;--y:56%;--rot:12deg;--depth:.7;--z:2;">
+      <span></span><span></span><i></i>
+    </div>
+
+    <div class="bg-item bg-ribbon bg-reveal depth-2" style="--x:82%;--y:75%;--rot:-14deg;--depth:.9;--z:1;">
+      <span class="ribbon-tail ribbon-tail-a"></span><span class="ribbon-loop ribbon-loop-a"></span><span class="ribbon-loop ribbon-loop-b"></span><span class="ribbon-tail ribbon-tail-b"></span>
+    </div>
+
+    <div class="bg-item bg-bow depth-1" style="--x:94%;--y:88%;--rot:7deg;--depth:.6;--z:2;">
+      <span class="bow-loop bow-left"></span><span class="bow-center"></span><span class="bow-loop bow-right"></span>
+    </div>
+
+    <div class="bg-item bg-cup depth-2" style="--x:72%;--y:90%;--rot:-5deg;--depth:.85;--z:2;">
+      <div class="cup-body"></div><div class="cup-handle"></div><div class="cup-steam"></div>
+    </div>
+
+    <div class="bg-item bg-lamp bg-reveal depth-1" style="--x:72%;--y:9%;--rot:0deg;--depth:.45;--z:1;">
+      <div class="lamp-shade"></div><div class="lamp-neck"></div><div class="lamp-base"></div>
+    </div>
+
+    <div class="bg-item bg-clock depth-1" style="--x:28%;--y:13%;--rot:5deg;--depth:.35;--z:2;">
+      <div class="clock-face"><i></i><b></b></div>
+    </div>
+
+    <div class="bg-item bg-booklet bg-reveal depth-2" style="--x:10%;--y:86%;--rot:4deg;--depth:.8;--z:1;">
+      <div class="mini-book-cover">NOTES</div><div class="mini-book-pages"></div>
+    </div>
+
+    <div class="bg-item bg-washi bg-washi-b depth-3" style="--x:89%;--y:67%;--rot:21deg;--depth:.5;--z:1;">
+      <span></span><span></span><span></span>
+    </div>
+
+    <div class="bg-item bg-leaves depth-1" style="--x:50%;--y:6%;--rot:-2deg;--depth:.3;--z:1;">
+      <span class="leaf leaf-a"></span><span class="leaf leaf-b"></span><span class="leaf leaf-c"></span><span class="leaf leaf-d"></span>
+    </div>
+
+    <div class="bg-item bg-light-specks bg-reveal depth-1" style="--x:58%;--y:86%;--rot:0deg;--depth:.25;--z:1;">
+      <span>✦</span><span>·</span><span>✧</span><span>·</span>
+    </div>
+  </div>
+
+  <!-- Lá khô rơi: lớp riêng để lá có thể nằm cả trên quyển diary
+       nhưng chỉ chính chiếc lá mới bắt sự kiện chuột. -->
+  <div class="falling-leaves-layer" id="fallingLeaves" aria-hidden="true"></div>
+
+  <a href="index.html" class="back-pill btn-back-link">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path
+        d="M15 6 L9 12 L15 18"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    <span>Quay lại</span>
+  </a>
+
+  <div class="book-scene">
+    <div class="book-pair" id="bookPair">
+      <div class="book-wrap" id="bookWrap">
+        <div class="book" id="book"></div>
+
+        <div class="page-hint page-hint-left" aria-hidden="true">‹</div>
+        <div class="page-hint page-hint-right" aria-hidden="true">›</div>
+      </div>
+    </div>
+
+    <div class="page-counter" id="pageCounter"></div>
   </div>
 
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip/dist/js/page-flip.browser.min.js"></script>
+  <script src="diary.js"></script>
 </body>
 </html>
