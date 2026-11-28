@@ -56,9 +56,9 @@
       'nav.home': 'Về trang chủ',
       'nav.booth': 'Vào Photobooth',
 
-      'hero.chip': '✦ CHỈ DÀNH RIÊNG CHO EMBE ✦',
-      'hero.h1': 'Góc chụp ảnh nhỏ xíu<br>chỉ của riêng embe thôi',
-      'hero.p': 'Anh làm chỗ này để <b>embe tha hồ làm mặt xấu</b>, cười thiệt tươi hay ngầu lòi cũng được hết nhaa. Chụp xong thì <b>chọn khung xinh xinh</b>, tải về giữ làm kỷ niệm nè. Ảnh nào cũng dễ thương hết, vì có embe trong đó á ♡',
+      'hero.chip': '✦ LIVE PHOTOBOOTH ✦',
+      'hero.h1': 'Yêuu xinh lắm yêu à',
+      'hero.p': 'Hii, tui làm ra cnay để mai anh chụp ảnh ó. Chắc giờ mai anh quên ùi, nhma trước tui cóa hỏi mai anh là mtinh mai anh có cam khong á, là để vì cnay đóo, khong thì cnay làm ra cũng khong dùng dc =)), nếu mà cóa thì mai anh dùng để chụp cho tui xem nha. Hình như cnay cũng dùng được trên dthoai, mai anh cứ khám phá dần nhaa. Yeuu em tồ của tui ♡',
       'hero.cta': 'Khám phá Photobooth',
 
       'cap.layoutTitle': 'Chọn bố cục',
@@ -113,8 +113,8 @@
       'nav.home': 'Home',
       'nav.booth': 'Enter Photobooth',
 
-      'hero.chip': '✦ JUST FOR YOU, EMBE ✦',
-      'hero.h1': 'A tiny photo corner<br>made only for you',
+      'hero.chip': '✦ LIVE PHOTOBOOTH ✦',
+      'hero.h1': 'Love you so much my sweetie',
       'hero.p': 'I made this little place so <b>you can pull the silliest faces</b>, smile big, or look super cool — anything goes. Once you are done, <b>pick a cute frame</b> and save it as a keepsake. Every photo is adorable, because you are in it ♡',
       'hero.cta': 'Explore Photobooth',
 

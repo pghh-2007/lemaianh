@@ -35,7 +35,7 @@
 
     chip: '✦ MAKES DREAM COME TRUE ✦',
     h1: 'WISHLIST',
-    sub: '"If not today, it will be one day .."'
+    sub: '"If not today, it can be one day .."'
   };
 
   const LETTER = {
