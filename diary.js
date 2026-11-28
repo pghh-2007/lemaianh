@@ -3631,6 +3631,270 @@ Mà t thấy càng ngày mình càng nchuyen với nhau nó tnhien hơn ấy, kh
     true
   );
 
+  /* =========================================================
+     NÚT "?" — bảng lời nhắn "Điểm dừng chân" (giống trang album)
+     Lần đầu vào trang: khóa trang, chỉ dấu "?" sáng. Bấm "?" mới dùng được.
+     Sửa lời nhắn ở HELP_LINES bên trong hàm.
+  ========================================================= */
+  function initDiaryHelp() {
+    /* ======= SỬA LỜI NHẮN Ở ĐÂY =======
+       - Mỗi chuỗi trong HELP_LINES là một đoạn.
+       - Chuỗi bắt đầu bằng "# " sẽ thành dòng tiêu đề nhỏ có gạch hồng.
+       - Viết dài bao nhiêu cũng được: bảng tự có thanh cuộn. */
+    const HELP_TITLE = 'Send to youuu';
+    const HELP_LINES = [
+      '# ĐIỂM DỪNG CHÂN 2',
+      'Chin chào em yeuu, đã tới đây ruii àa',
+      'Yeuu đọc 1 chút hướng dẫn sử dụng trước khi dùng của tuii nha:',
+      '- Đây là sách ảo (hay còn gọi là virtual book nhen), nó sẽ có các chức năng như sách thật',
+      '  + Có thể lật bằng cách giữ chuột trái rồi kéo như lật sách bthuongg',
+      'Ngoài ra, nếu yeuu để ý thì sẽ có cả lá rơi nữa đó=)), lá này yeuu tương tác dc đóo. Yeuu lấy chuột trái nắm vô rùi quăng ra nha, nếu mà lỡ lá có che mất chữ ó',
+      'Quyển này tui viết từ hồi 20-8, nên là cũng khá là dài đó=))), fai nói là nthe. Nên là khong cần đọc qá gấp đâuu, tui viết cnay tui sợ yeuu lười đọc á, thế thì tui bùn lắmmm',
+      'Vàaaa .. chỉ có thế thoii, chúc yeuu đọc vui vẻ, bai baii'
+    ];
+    const HELP_OK = 'OK';
+    const HELP_ALIGN = 'left';                    // 'center' hoặc 'left' (viết dài thì nên để 'left')
+    const HELP_HINT = 'bấm vào đây trước nhaa';     // lời nhắc cạnh dấu "?" lần đầu ('' = tắt)
+    const FIRST_VISIT_GATE = true;                  // true: lần đầu vào thì khóa trang tới khi bấm "?"
+    const HELP_VERSION = 'v1';                      // đổi thành 'v2', 'v3'... để TẤT CẢ mọi người thấy lại hướng dẫn
+    /* =================================== */
+
+    /* Khóa lưu trữ riêng. Trên GitHub Pages mọi repo của cùng một tài khoản dùng chung
+       một "origin" nên localStorage bị dùng chung -> phải đặt tên khóa thật riêng. */
+    const KEY = `guiem-diary-help-seen-${HELP_VERSION}`;
+
+    const esc = (str) => String(str).replace(/[&<>"]/g, (c) => (
+      { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
+    ));
+
+    /* mở diary.html?resethelp để xóa dấu "đã xem" trên máy bạn (dùng khi thử) */
+    if (/[?&]resethelp\b/.test(window.location.search)) {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      try { sessionStorage.removeItem(KEY); } catch (e) {}
+      window.__diaryHelpSeen = false;
+    }
+
+    function readSeen() {
+      try { if (localStorage.getItem(KEY) === '1') return true; } catch (e) {}
+      try { if (sessionStorage.getItem(KEY) === '1') return true; } catch (e) {}
+      return window.__diaryHelpSeen === true;
+    }
+
+    function writeSeen() {
+      window.__diaryHelpSeen = true;
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    }
+
+    ['diaryHelpBtn', 'diaryHelp', 'diaryHelpGate'].forEach((id) => {
+      const old = document.getElementById(id);
+      if (old) old.remove();
+    });
+
+    const container = document.querySelector('.book-scene');
+    const backLink = document.querySelector('.back-pill');
+    const lockEls = [container, backLink].filter(Boolean);
+
+    lockEls.forEach((el) => el.removeAttribute('inert'));
+
+    const seen = readSeen();
+    const useGate = FIRST_VISIT_GATE && !seen;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'diaryHelpBtn';
+    btn.className = 'help-btn' + (!seen && !useGate ? ' is-new' : '');
+    btn.textContent = '?';
+    btn.setAttribute('aria-label', 'Mở lời nhắn');
+    document.body.appendChild(btn);
+
+    /* ----- Chế độ lần đầu: khóa trang, chỉ "?" sáng ----- */
+    let gate = null;
+    let ring = null;
+    let hint = null;
+    let nudgeTimer = null;
+
+    function placeGate() {
+      if (!gate) return;
+
+      const r = btn.getBoundingClientRect();
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+
+      ring.style.left = `${cx}px`;
+      ring.style.top = `${cy}px`;
+
+      if (hint) {
+        hint.style.top = `${cy}px`;
+        hint.style.right = `${Math.max(12, window.innerWidth - cx + 60)}px`;
+      }
+    }
+
+    function nudge() {
+      btn.classList.remove('is-nudge');
+      void btn.offsetWidth;
+      btn.classList.add('is-nudge');
+
+      if (hint) {
+        hint.classList.remove('is-nudge');
+        void hint.offsetWidth;
+        hint.classList.add('is-nudge');
+      }
+
+      clearTimeout(nudgeTimer);
+      nudgeTimer = setTimeout(() => {
+        btn.classList.remove('is-nudge');
+        if (hint) hint.classList.remove('is-nudge');
+      }, 600);
+    }
+
+    function startGate() {
+      gate = document.createElement('div');
+      gate.id = 'diaryHelpGate';
+      gate.className = 'help-gate';
+
+      gate.innerHTML = `
+        <div class="help-gate-ring"></div>
+        ${HELP_HINT ? `<div class="help-gate-hint">${esc(HELP_HINT)}</div>` : ''}`;
+
+      ring = gate.querySelector('.help-gate-ring');
+      hint = gate.querySelector('.help-gate-hint');
+
+      /* bấm vào bất cứ chỗ nào khác -> không làm gì, chỉ nhắc nhẹ */
+      gate.addEventListener('click', (e) => {
+        e.stopPropagation();
+        nudge();
+      });
+
+      document.body.appendChild(gate);
+
+      lockEls.forEach((el) => el.setAttribute('inert', ''));
+      btn.classList.add('is-spot');
+
+      placeGate();
+      window.addEventListener('resize', placeGate);
+
+      requestAnimationFrame(() => {
+        if (gate) gate.classList.add('is-on');
+      });
+    }
+
+    function endGate() {
+      if (!gate) return;
+
+      const el = gate;
+      gate = null;
+
+      window.removeEventListener('resize', placeGate);
+      lockEls.forEach((x) => x.removeAttribute('inert'));
+      btn.classList.remove('is-spot', 'is-nudge');
+
+      el.classList.remove('is-on');
+      setTimeout(() => el.remove(), 480);
+    }
+
+    if (useGate) startGate();
+
+    /* ----- Bảng lời nhắn ----- */
+    let board = null;
+    let onKey = null;
+
+    function close() {
+      if (!board) return;
+
+      const el = board;
+      board = null;
+
+      if (onKey) document.removeEventListener('keydown', onKey, true);
+      onKey = null;
+
+      el.classList.remove('is-on');
+      setTimeout(() => el.remove(), 260);
+      btn.focus({ preventScroll: true });
+    }
+
+    function renderLines() {
+      return HELP_LINES.map((line) => {
+        const text = String(line);
+
+        return /^#\s+/.test(text)
+          ? `<h3 class="help-heading">${esc(text.replace(/^#\s+/, ''))}</h3>`
+          : `<p>${esc(text)}</p>`;
+      }).join('');
+    }
+
+    function open() {
+      if (board) return;
+
+      writeSeen();
+      btn.classList.remove('is-new');
+      endGate();
+
+      board = document.createElement('div');
+      board.id = 'diaryHelp';
+      board.className = 'help-board';
+      board.setAttribute('role', 'dialog');
+      board.setAttribute('aria-modal', 'true');
+      board.setAttribute('aria-labelledby', 'diaryHelpTitle');
+
+      board.innerHTML = `
+        <div class="help-card${HELP_ALIGN === 'left' ? ' align-left' : ''}">
+          <span class="help-washi" aria-hidden="true"></span>
+          <span class="help-doodle help-d1" aria-hidden="true">♪</span>
+          <span class="help-doodle help-d2" aria-hidden="true">♡</span>
+          <span class="help-doodle help-d3" aria-hidden="true">✦</span>
+          <div class="help-icon" aria-hidden="true">
+            <svg viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="29" fill="#ffd1dc" stroke="#4a3e3d" stroke-width="3"/>
+              <rect x="14" y="21" width="36" height="25" rx="4" fill="#fff" stroke="#4a3e3d" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M15 23L32 36L49 23" fill="none" stroke="#4a3e3d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M32 44C26 40 26 35.5 29 34.5C30.7 34 31.7 35 32 36C32.3 35 33.3 34 35 34.5C38 35.5 38 40 32 44Z" fill="#ff5277" stroke="#4a3e3d" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h2 class="help-title" id="diaryHelpTitle">${esc(HELP_TITLE)}</h2>
+          <div class="help-text" tabindex="0">${renderLines()}</div>
+          <button type="button" class="help-ok">${esc(HELP_OK)}</button>
+        </div>`;
+
+      document.body.appendChild(board);
+
+      const ok = board.querySelector('.help-ok');
+
+      ok.addEventListener('click', close);
+
+      board.addEventListener('click', (e) => {
+        if (e.target === board) close();
+      });
+
+      onKey = (e) => {
+        if (!board || !board.isConnected) {
+          document.removeEventListener('keydown', onKey, true);
+          return;
+        }
+
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          e.stopPropagation();
+          close();
+        }
+      };
+
+      document.addEventListener('keydown', onKey, true);
+
+      requestAnimationFrame(() => {
+        board.classList.add('is-on');
+        ok.focus({ preventScroll: true });
+      });
+    }
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      open();
+    });
+  }
+
+  initDiaryHelp();
+
   setupDiaryVoice();
 
   window.initDiaryApp = initDiary;

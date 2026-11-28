@@ -485,7 +485,7 @@
       /* không lưu được lên kho online: vẫn còn bản trong máy, nhắc nhẹ */
       const note = document.createElement('p');
       note.className = 'wl-toast';
-      note.textContent = 'Đã lưu trong máy này rồi nha ♡ (chưa gửi được lên mạng, embe thử lưu lại sau nhé)';
+      note.textContent = 'Chờ chíuuuuuu, chờ chíu chờ chíu chờ chíu chờ chíu chờ chíu chờ chíu ';
       els.progress.after(note);
       setTimeout(() => note.remove(), 6000);
     }
