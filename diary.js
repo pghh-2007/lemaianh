@@ -3654,7 +3654,7 @@ Mà t thấy càng ngày mình càng nchuyen với nhau nó tnhien hơn ấy, kh
     ];
     const HELP_OK = 'OK';
     const HELP_ALIGN = 'left';                    // 'center' hoặc 'left' (viết dài thì nên để 'left')
-    const HELP_HINT = 'bấm vào đây trước nhaa';     // lời nhắc cạnh dấu "?" lần đầu ('' = tắt)
+    const HELP_HINT = 'Click meee~';     // lời nhắc cạnh dấu "?" lần đầu ('' = tắt)
     const FIRST_VISIT_GATE = true;                  // true: lần đầu vào thì khóa trang tới khi bấm "?"
     const HELP_VERSION = 'v1';                      // đổi thành 'v2', 'v3'... để TẤT CẢ mọi người thấy lại hướng dẫn
     /* =================================== */
