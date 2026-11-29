@@ -279,7 +279,7 @@ Mà t thấy càng ngày mình càng nchuyen với nhau nó tnhien hơn ấy, kh
         {
       day: '04',
       month: '10',
-      content: ``
+      content: ` Ú ù hnay có nhìu chuyện để nói nha, chiều nay là tui ship dc quà trung thu qua cho embe rùi á, embe phấn khởi lắm cơ =)), cái hoa tui làm embe thích nhất rùi, bảo tui là ngắm mãi chưa thấy chán=)), dc embe khen tui vui lắm chớ, quà của tui thì tcam là chính thui, embe vui là tui siêu thành công ời, đợt tới t sẽ bdau hoàn thiện quà snhat cho embe nha =)), kiểu mìn chia ra mỗi ngày làm 1 ít thì cũng khong tốn quá nhìu tgian cho 1 ngày đâu ihhi=)), với cả, nay embe .. bị t làm mất trinh rùi, NOTE lại nha, ngày 04-10 đó nha, embe fai yêu t nhìu nthe nào đây, thì mới dám cho t chạm vào chỗ trong trắng nhất của người phụ nữ vậyy, t biết để mà t dc chạm vào đấy thì embe fai snghi nhiều lắm, t luon tôn trọng mọi qdinh cảu embe, và dnhien là mấy lúc cần thiết thì đầu t vẫn fai lạnh =)), khong là hỏng óo, embe đừng sợ t sẽ bỏ embe nha, t biết hết về embe khong có nghĩa là t sẽ bỏ embe, mà ngược lại t càng trân trọng embe hơn, embe đã liều mình mà trao cho t thứ mà cả đời người phụ nữ chỉ có duy nhất 1 lần mà thoii, chình vì thế mà t càng yêu embe hơn baog hết, t đã chạm vào roii, đã lấy di của embe roii thì t fai làm gi đó để xứng đáng với những gi mà embe đã mất chớ, fai khong nào`
     },
     {
       day: '05',
@@ -389,12 +389,18 @@ Mà t thấy càng ngày mình càng nchuyen với nhau nó tnhien hơn ấy, kh
         {
       day: '24',
       month: '10',
-      content: ``
+      content: ` Đúng là yêu xa mà =)), thương ẻm lắm cơ, cơ hội gặp nhau khong ít cũng khong nhiều, nma đủ để cả 2 nhớ nhung đến chập mạch roii, t vs mai anh đều đang trong tình trạng yêu đối phương tới nỗi mà cxuc khong còn dc ổn định như lúc mới yêu bdau nữa, nhu cầu dc gặp nhauu nó tăng lên ròi, nhu cầu dc txuc cơ thể nữa, cũng chỉ vì quá yêu nhauu mà thoi, mà nthe thì nó lại nảy sinh ra vde là dễ dỗi nhau hơnn, do là cxuc nó khong ổn định mà, khsaoo dể hiểu thoi, t hiểu rõ điều đó nên t sẽ là người mà điều phối cxuc đó trong tyeu, mai anh do là sống thiên quá về mặt cxuc (hay đơn giản là cái tôi quá cao =)) ), thì dag bdau lộ rõ cnay rùi, 1 embe khong baog chịu xuống nước trc, sơ hở là dỗi =))
+ Nhma mai anh oii, mai anh trong mắt t còn dyeu lắm, mình chỉ cần hết c3, vào dhoc là sẽ có tgian ở bên nhau ròii, mỗi ngày luon ấy, nhất định là nvayy
+ 
+P/s: Nếu mai anh mà để ý kĩ 1 chút thì phong cách viết nky từ lúc bdau đến bayg nó có sự thay đổi á, về mặt ndung lẫn cách truyền đạt cxuc =)), thử để ý mà xem, ở 1 trang nào đó đằng sau t sẽ nói chi tiết hơn cho =))
+`
     },
         {
       day: '25',
       month: '10',
-      content: ``
+      content: ` Í sời ơi nay về quê sướn qa trời, nay mình di msb, í sời ơi thíc qa =)), tui kể cho nghe nhá, nói nhỏ thui nè, trước khi di gặp mai anh tui tắm á nha, nên là người thơm tho lắm, cơm cũng thu nữa =)))), nay mai anh mút của t à nhaaaa, bít rùi nha, eo ui cảm giác dc mút nó đã vl=)), nó cứ nhột nhột mà nó cứ sương sướng, hay ho lắm, nay tui móc mai anh bằng tay thuận, ee nma tui thấy lần này tui nhét ngón tay vô nó dễ hơn lần đầu, nma nói thiệt, lúc tui mới cho tay vô á, cái chỗ đó của mai anh nó rỉ hết roii=))), cái tay tui nhét vô đó mà trơn tuồn tuột, thíc lắm khong chịu nổi, móc luonnn
+ Mà lần này tui móc hơi mạnh rùi, mai anh về mai anh hơi bị rát chỗ đó, lúc đó tui nghe tui còn sợ tay tui khong đủ sạch làm cho mai anh bị "vi khuẩn" chỗ đó, sợ lắm á, sợ thiệt, mong là chỉ do tui làm hơi mạnh, cái đó thì sửa dccc
+ Ngày hnay của tui tui thấy cái đó là hay ho nhất rùi =)), nay móc là tui thấy vướng tay qa tui đòi mai anh cởi quầnnn, thíc qa trời, mà nay tui còn liếm chỗ đó của mai anh ròi cơ, thich vch=)), chỗ đó của mai anh múp vaiii, vừa móc vừa liếm=)))`
     },
     {
       day: '26',
